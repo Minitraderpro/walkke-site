@@ -12,9 +12,7 @@
   :root {
     --bg: #F8F6F0; --sage-deep: #5A7E5D; --text: #28352B; --muted: #6E756C; --line: #DEDCD2;
     --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #1B221D; --sage-deep: #B3CBB5; --text: #ECEFE8; --muted: #A7AFA4; --line: #364038; color-scheme: dark; }
+    color-scheme: light; /* toujours en clair, comme l'app (même si le téléphone est en mode sombre) */
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
