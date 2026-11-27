@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walkke</title>
+<meta name="description" content="Walkke, l'application pour découvrir, créer et partager des balades.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --bg: #F8F6F0; --sage-deep: #5A7E5D; --text: #28352B; --muted: #6E756C; --line: #DEDCD2;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1B221D; --sage-deep: #B3CBB5; --text: #ECEFE8; --muted: #A7AFA4; --line: #364038; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+  .page {
+    max-width: 36rem; margin: 0 auto; min-height: 100vh;
+    padding-block: 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex; flex-direction: column; justify-content: center; gap: 1.25rem;
+  }
+  .brand { margin: 0; font-size: 2.5rem; font-weight: 700; color: var(--sage-deep); letter-spacing: -0.02em; }
+  p { margin: 0; }
+  .lead { font-size: 1.15rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; color: var(--muted); }
+  a { color: var(--sage-deep); text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="brand">walkke.</h1>
+  <p class="lead">Découvrez, créez et partagez des balades : parcs, monuments, cafés, ruelles, points de vue.</p>
+  <p>Bientôt sur l'App Store.</p>
+  <nav>
+    <a href="/confidentialite/">Politique de confidentialité</a>
+    <span>Contact : <a href="mailto:contact@walkke.fr">contact@walkke.fr</a></span>
+  </nav>
+</main>
+</body>
+</html>

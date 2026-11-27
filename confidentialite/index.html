@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Confidentialité Walkke</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Politique de confidentialité de l'application Walkke : données collectées, qui les voit, durées de conservation et vos droits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* Mise en page : une seule colonne de lecture (~68 caractères), en-tête sobre aux couleurs de l'app. */
+  :root {
+    --bg: #F8F6F0;        /* ivoire chaud de l'app */
+    --surface: #FFFFFF;
+    --sage: #78947C;      /* vert sauge */
+    --sage-deep: #5A7E5D; /* intérieur du logo */
+    --sage-soft: #E4ECDF;
+    --text: #28352B;
+    --muted: #6E756C;
+    --line: #DEDCD2;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1B221D; --surface: #232C25; --sage: #9AB59D; --sage-deep: #B3CBB5; --sage-soft: #2D3A30;
+      --text: #ECEFE8; --muted: #A7AFA4; --line: #364038; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1B221D; --surface: #232C25; --sage: #9AB59D; --sage-deep: #B3CBB5; --sage-soft: #2D3A30;
+    --text: #ECEFE8; --muted: #A7AFA4; --line: #364038; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .page {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding-block: 2.5rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+  header { display: flex; flex-direction: column; gap: 0.75rem; }
+  .brand { font-weight: 700; font-size: 1.35rem; color: var(--sage-deep); letter-spacing: -0.01em; }
+  h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.25rem); line-height: 1.2; text-wrap: balance; letter-spacing: -0.02em; }
+  .updated { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  h2 { margin: 0 0 0.6rem; font-size: 1.25rem; line-height: 1.3; text-wrap: balance; }
+  h3 { margin: 1.2rem 0 0.3rem; font-size: 1rem; }
+  p, ul { margin: 0 0 0.8rem; }
+  ul { padding-left: 1.25rem; }
+  li { margin-bottom: 0.35rem; }
+  section > :last-child { margin-bottom: 0; }
+  a { color: var(--sage-deep); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; border-radius: 2px; }
+  strong { font-weight: 600; }
+
+  .summary {
+    background: var(--sage-soft);
+    border-radius: 14px;
+    padding: 1.25rem 1.25rem 1rem;
+  }
+  .summary h2 { font-size: 1.05rem; }
+  .summary ul { margin-bottom: 0; }
+
+  .table-wrap { overflow-x: auto; margin: 0.4rem 0 0.8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.5; min-width: 34rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: none; }
+  th { font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  td:first-child { font-weight: 600; }
+  .vis { white-space: nowrap; }
+
+  footer { border-top: 1px solid var(--line); padding-top: 1.25rem; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header>
+    <div class="brand">walkke.</div>
+    <h1>Politique de confidentialité</h1>
+    <p class="updated">Dernière mise à jour : 27 novembre 2026</p>
+  </header>
+
+  <section class="summary" aria-labelledby="bref">
+    <h2 id="bref">En bref</h2>
+    <ul>
+      <li>Walkke n'accède <strong>jamais à la position de votre téléphone</strong>.</li>
+      <li>Pas de publicité, pas de revente de données, aucun suivi publicitaire ni outil de statistiques.</li>
+      <li>Ce que vous publiez (pseudo, balades, commentaires) est public. Vos likes, balades enregistrées, « déjà faites », abonnements et blocages restent privés.</li>
+      <li>Votre adresse e-mail est facultative et n'est jamais montrée aux autres Walkkies.</li>
+      <li>Vous pouvez supprimer votre compte et toutes vos données depuis l'app, à tout moment.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="qui">
+    <h2 id="qui">1. Qui est responsable de vos données</h2>
+    <p>Walkke est une application développée et publiée par <strong>Franck Samulczyk</strong>, développeur particulier, responsable du traitement de vos données.</p>
+    <p>Pour toute question sur vos données : <a href="mailto:contact@walkke.fr">contact@walkke.fr</a>.</p>
+  </section>
+
+  <section aria-labelledby="donnees">
+    <h2 id="donnees">2. Les données que nous collectons, et qui les voit</h2>
+    <p>Dès la première ouverture, Walkke crée automatiquement un <strong>compte anonyme</strong>, désigné par un identifiant technique aléatoire. Vous n'avez rien à fournir pour découvrir des balades.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Donnée</th><th scope="col">Quand</th><th scope="col">Qui la voit</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Identifiant de compte</td>
+            <td>Créé automatiquement à la première ouverture</td>
+            <td>Il accompagne vos publications. C'est une suite de caractères aléatoires qui ne révèle rien sur vous.</td>
+          </tr>
+          <tr>
+            <td>Pseudo</td>
+            <td>Demandé à votre première balade ou à votre premier commentaire</td>
+            <td class="vis">Tout le monde</td>
+          </tr>
+          <tr>
+            <td>Adresse e-mail</td>
+            <td>Seulement si vous choisissez de sécuriser votre compte</td>
+            <td>Personne d'autre que vous. Elle sert uniquement à vous envoyer un code de connexion.</td>
+          </tr>
+          <tr>
+            <td>Balades publiées</td>
+            <td>Quand vous publiez</td>
+            <td>Tout le monde : nom, ville, description, type, tracé dessiné sur la carte, lieux à découvrir et leurs notes, date, nombre de likes.</td>
+          </tr>
+          <tr>
+            <td>Photo de couverture</td>
+            <td>Facultative, choisie dans votre photothèque ou prise avec l'appareil photo</td>
+            <td>Tout le monde. Avant l'envoi, la photo est recadrée et réenregistrée sur votre téléphone, ce qui <strong>efface sa position GPS</strong> et ses autres informations cachées.</td>
+          </tr>
+          <tr>
+            <td>Commentaires</td>
+            <td>Quand vous commentez</td>
+            <td>Tout le monde, avec votre pseudo et la date.</td>
+          </tr>
+          <tr>
+            <td>Likes</td>
+            <td>Quand vous likez une balade</td>
+            <td>Vous seul. L'auteur de la balade voit uniquement le nombre total de likes.</td>
+          </tr>
+          <tr>
+            <td>Balades enregistrées et « déjà faites »</td>
+            <td>Quand vous les marquez</td>
+            <td class="vis">Vous seul</td>
+          </tr>
+          <tr>
+            <td>Abonnements</td>
+            <td>Quand vous suivez un Walkkie</td>
+            <td>Vous seul. Personne ne sait qui le suit, et il n'existe aucun compteur d'abonnés.</td>
+          </tr>
+          <tr>
+            <td>Blocages</td>
+            <td>Quand vous bloquez un Walkkie</td>
+            <td>Vous seul. La personne bloquée n'est pas prévenue.</td>
+          </tr>
+          <tr>
+            <td>Signalements</td>
+            <td>Quand vous signalez une balade, un commentaire ou un Walkkie</td>
+            <td>Le modérateur seulement. La personne signalée ne sait jamais qui l'a signalée.</td>
+          </tr>
+          <tr>
+            <td>Données techniques</td>
+            <td>Automatiquement, à chaque connexion</td>
+            <td>Le développeur et notre hébergeur : date de création du compte, dernière connexion, adresse IP et type d'appareil, nombre de publications du jour (pour les limites anti-abus).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Les contenus publics (pseudos, balades, photos, commentaires) peuvent être lus par toute personne qui utilise Walkke, même sans compte.</p>
+
+    <h3>Ce que Walkke ne collecte pas</h3>
+    <ul>
+      <li><strong>Votre position.</strong> Walkke ne demande jamais l'accès à la localisation de votre téléphone et ne vous suit pas pendant vos balades. Le tracé d'une balade est celui que vous dessinez vous-même sur la carte.</li>
+      <li><strong>Vos photos.</strong> Walkke ne voit que la photo que vous choisissez comme couverture, rien d'autre de votre photothèque.</li>
+      <li>Vos contacts, votre identifiant publicitaire, des statistiques d'utilisation ou des données de navigation.</li>
+    </ul>
+    <p>Votre session (ce qui vous garde connecté) est enregistrée sur votre téléphone. Cette page web n'utilise aucun cookie.</p>
+  </section>
+
+  <section aria-labelledby="pourquoi">
+    <h2 id="pourquoi">3. Pourquoi nous utilisons ces données</h2>
+    <ul>
+      <li><strong>Faire fonctionner Walkke</strong> : publier et afficher les balades, likes, commentaires, abonnements, balades enregistrées ; retrouver votre compte sur un autre téléphone grâce à votre e-mail. Base légale : l'exécution du service que vous utilisez (article 6.1.b du RGPD).</li>
+      <li><strong>Protéger la communauté</strong> : modération, signalements, blocages, limites anti-abus (par exemple 2 balades par jour), refus des mots interdits, sécurité des comptes. Base légale : notre intérêt légitime à offrir un service sûr et respectueux (article 6.1.f).</li>
+      <li><strong>Répondre à vos messages</strong> envoyés à contact@walkke.fr. Base légale : notre intérêt légitime à vous répondre.</li>
+    </ul>
+    <p>Vos données ne sont jamais vendues, louées ni utilisées pour de la publicité.</p>
+  </section>
+
+  <section aria-labelledby="prestataires">
+    <h2 id="prestataires">4. Nos prestataires</h2>
+    <p>Walkke s'appuie sur quelques services, qui traitent vos données uniquement pour notre compte :</p>
+    <ul>
+      <li><strong>Supabase</strong> : hébergement de la base de données, des comptes et des photos, sur des serveurs situés <strong>à Paris (France)</strong>.</li>
+      <li><strong>Resend</strong> : envoi des e-mails (codes de connexion, alertes de modération), depuis sa région <strong>Irlande</strong>.</li>
+      <li><strong>ImprovMX</strong> : redirection des messages envoyés à contact@walkke.fr vers la boîte de réception du développeur, hébergée par <strong>Google (Gmail)</strong>.</li>
+      <li><strong>Apple Plans</strong> : affichage de la carte. Pour proposer automatiquement la ville d'une nouvelle balade, la position de son <strong>point de départ dessiné</strong> est envoyée à Apple (jamais la position de votre téléphone).</li>
+    </ul>
+    <p>Supabase, Resend, Google et Apple sont des sociétés américaines. Si certaines données sont traitées hors de l'Union européenne (par exemple lors d'une intervention technique), ce transfert est encadré par les garanties prévues par le RGPD : le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou les clauses contractuelles types de la Commission européenne.</p>
+  </section>
+
+  <section aria-labelledby="duree">
+    <h2 id="duree">5. Combien de temps nous gardons vos données</h2>
+    <ul>
+      <li><strong>Votre compte et vos contenus</strong> : tant que vous utilisez Walkke. Un compte qui n'a pas été ouvert depuis <strong>3 ans</strong> est supprimé automatiquement, avec toutes ses données (sauf les comptes de l'équipe Walkke et des offices de tourisme).</li>
+      <li><strong>Comptes anonymes vides</strong> (sans pseudo, likes, enregistrées, abonnements, blocages ni signalements) : supprimés automatiquement après <strong>30 jours</strong> sans utilisation.</li>
+      <li><strong>Signalements traités</strong> : supprimés automatiquement <strong>un an</strong> après leur envoi. Un signalement disparaît aussi dès que le contenu signalé est supprimé.</li>
+      <li><strong>Compteur anti-abus</strong> (nombre de publications du jour) : <strong>2 jours</strong>.</li>
+      <li><strong>Journal des connexions</strong> (dates, adresse IP) : <strong>30 jours</strong>. Les journaux techniques de notre hébergeur sont effacés au bout de quelques jours.</li>
+      <li><strong>Messages envoyés à contact@walkke.fr et e-mails de modération</strong> : le temps de traiter la demande, et au plus <strong>un an</strong>.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="supprimer">
+    <h2 id="supprimer">6. Supprimer votre compte</h2>
+    <p>Dans l'app : <strong>Profil &gt; Paramètres du compte &gt; Supprimer mon compte et mes données</strong>. La suppression est immédiate et définitive : pseudo, adresse e-mail, balades, photos, commentaires, likes, balades enregistrées, « déjà faites », abonnements, blocages et signalements envoyés sont effacés.</p>
+    <p>Vous pouvez aussi nous écrire à <a href="mailto:contact@walkke.fr">contact@walkke.fr</a>.</p>
+  </section>
+
+  <section aria-labelledby="droits">
+    <h2 id="droits">7. Vos droits</h2>
+    <p>Conformément au RGPD, vous pouvez à tout moment demander à <strong>accéder</strong> à vos données, les <strong>corriger</strong>, les <strong>effacer</strong>, en recevoir une <strong>copie</strong> dans un format lisible (portabilité), vous <strong>opposer</strong> à leur utilisation ou en demander la <strong>limitation</strong>.</p>
+    <p>Écrivez-nous à <a href="mailto:contact@walkke.fr">contact@walkke.fr</a> en indiquant votre pseudo. Comme votre compte peut être anonyme, nous pourrons vous demander de prouver qu'il est bien à vous, par exemple en changeant temporairement votre pseudo dans l'app. Nous répondons dans un délai d'un mois.</p>
+    <p>Vous pouvez aussi déposer une réclamation auprès de la CNIL : <a href="https://www.cnil.fr/fr/plaintes">www.cnil.fr/fr/plaintes</a>.</p>
+  </section>
+
+  <section aria-labelledby="age">
+    <h2 id="age">8. Âge minimum</h2>
+    <p>Walkke est destiné aux personnes de <strong>15 ans ou plus</strong>. Si vous avez moins de 15 ans, vous devez avoir l'accord d'un parent pour utiliser Walkke. Un parent qui constate que son enfant a créé un compte sans son accord peut nous écrire pour le faire supprimer.</p>
+  </section>
+
+  <section aria-labelledby="securite">
+    <h2 id="securite">9. Sécurité</h2>
+    <p>Les échanges entre l'app et nos serveurs sont chiffrés. Chaque donnée est protégée par des règles d'accès vérifiées par la base elle-même : personne ne peut lire vos likes, abonnements, blocages ou votre adresse e-mail, ni modifier ou supprimer vos contenus à votre place.</p>
+  </section>
+
+  <section aria-labelledby="changements">
+    <h2 id="changements">10. Modifications de cette politique</h2>
+    <p>Si cette politique change, la date en haut de la page est mise à jour. En cas de changement important, nous vous prévenons dans l'app.</p>
+  </section>
+
+  <footer>
+    Walkke · <a href="mailto:contact@walkke.fr">contact@walkke.fr</a>
+  </footer>
+
+</main>
+</body>
+</html>
