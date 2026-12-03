@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["84C6BKGQD7.fr.walkke.app"],
+        "components": [
+          { "/": "/balade", "comment": "Balade partagée, sans barre finale" },
+          { "/": "/balade/*", "comment": "Balade partagée : https://walkke.fr/balade/?id=…" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Une balade à découvrir sur Walkke</title>
+<meta name="description" content="Découvrez cette balade sur Walkke, l'application pour découvrir, créer et partager des balades.">
+<!-- Aperçu du lien dans Messages, WhatsApp… (le même pour toutes les balades : la page est lue sans JavaScript) -->
+<meta property="og:title" content="Une balade à découvrir sur Walkke">
+<meta property="og:description" content="Parcs, monuments, cafés, ruelles, points de vue : ouvrez la balade dans l'app Walkke.">
+<meta property="og:image" content="https://walkke.fr/logo.png">
+<meta property="og:type" content="website">
+<!-- Les balades sont créées par les Walkkies : on ne les fait pas apparaître dans les moteurs de recherche. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo.png">
+<style>
+  :root {
+    --bg: #F8F6F0; --sage: #78947C; --sage-deep: #5A7E5D; --sage-light: #E8EFE6; --text: #28352B;
+    --muted: #6E756C; --line: #DEDCD2; --type: #5A7E5D; --type-light: #EEF2EC;
+    /* Police du téléphone : aucune police téléchargée, donc aucun service tiers contacté pour l'affichage. */
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme: light; /* toujours en clair, comme l'app */
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+  .page {
+    max-width: 36rem; margin: 0 auto; min-height: 100vh;
+    padding-top: max(1.25rem, env(safe-area-inset-top, 0px));
+    padding-bottom: 2.5rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex; flex-direction: column; gap: 1.25rem;
+  }
+  p { margin: 0; }
+  a { color: var(--sage-deep); text-underline-offset: 2px; }
+  header { display: flex; align-items: center; gap: 0.5rem; }
+  header img { height: 34px; width: auto; }
+  .brand { font-size: 1.6rem; font-weight: 700; color: var(--sage-deep); letter-spacing: -0.02em; text-decoration: none; }
+
+  /* Encadré « Installer l'app » : le plus visible de la page */
+  .install {
+    background: var(--sage-deep); color: #fff; border-radius: 18px; padding: 1.25rem;
+    display: flex; flex-direction: column; gap: 0.75rem; text-align: center;
+  }
+  .install h2 { margin: 0; font-size: 1.2rem; }
+  .install p { color: #E9F0E8; font-size: 0.95rem; }
+  .install .button {
+    display: block; background: #fff; color: var(--sage-deep); font-weight: 700; font-size: 1.05rem;
+    text-decoration: none; padding: 0.85rem 1rem; border-radius: 14px;
+  }
+  .install .soon { background: rgba(255, 255, 255, 0.16); color: #fff; font-weight: 700; padding: 0.85rem 1rem; border-radius: 14px; }
+
+  /* Fiche de la balade */
+  .card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 1px 4px rgba(40, 53, 43, 0.08); }
+  .cover { aspect-ratio: 16 / 9; background: var(--type-light); display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .content { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .type { align-self: flex-start; background: var(--type-light); color: var(--type); font-weight: 700; font-size: 0.8rem; padding: 0.2rem 0.65rem; border-radius: 999px; }
+  h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+  .meta { color: var(--muted); font-size: 0.95rem; }
+  .author { color: var(--muted); font-size: 0.95rem; }
+  .author strong { color: var(--text); }
+  .description { white-space: pre-line; }
+  h3 { margin: 0.6rem 0 0; font-size: 1.05rem; }
+  .places { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+  .places li { border-left: 3px solid var(--type); padding-left: 0.7rem; }
+  .places .name { font-weight: 600; }
+  .places .note { color: var(--muted); font-size: 0.92rem; }
+  .map-hint { color: var(--muted); font-size: 0.9rem; font-style: italic; }
+
+  .message { background: #fff; border-radius: 18px; padding: 1.5rem 1.2rem; text-align: center; color: var(--muted); }
+  .message strong { display: block; color: var(--text); font-size: 1.1rem; margin-bottom: 0.3rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; color: var(--muted); font-size: 0.9rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <img src="/logo.png" alt="">
+    <a class="brand" href="/">walkke.</a>
+  </header>
+
+  <!-- Installer l'app : en haut, bien en avant (texte et bouton remplis par le script ci-dessous) -->
+  <section class="install" aria-labelledby="install-title">
+    <h2 id="install-title">Cette balade vous attend dans l'app Walkke</h2>
+    <p>Installez Walkke pour voir le tracé sur la carte, les lieux à découvrir, et l'enregistrer pour votre prochaine sortie.</p>
+    <a id="install-button" class="button" hidden></a>
+    <div id="install-soon" class="soon" hidden>Bientôt sur l'App Store</div>
+    <p id="install-after">Déjà installée ? Touchez à nouveau le lien reçu : il ouvrira directement la balade dans l'app.</p>
+  </section>
+
+  <p id="loading" class="message">Chargement de la balade…</p>
+
+  <div id="unavailable" class="message" hidden>
+    <strong>Cette balade n'est plus disponible</strong>
+    Elle a peut-être été supprimée par son auteur. D'autres balades vous attendent dans l'app.
+  </div>
+
+  <div id="error" class="message" hidden>
+    <strong>Impossible de charger la balade</strong>
+    Vérifiez votre connexion internet, puis <a href="" id="retry">réessayez</a>.
+  </div>
+
+  <article id="walk" class="card" hidden>
+    <div id="cover" class="cover"></div>
+    <div class="content">
+      <span id="type" class="type"></span>
+      <h1 id="name"></h1>
+      <p id="meta" class="meta"></p>
+      <p id="author" class="author"></p>
+      <p id="description" class="description"></p>
+      <div id="places-block" hidden>
+        <h3>Les lieux à découvrir</h3>
+        <ul id="places" class="places"></ul>
+      </div>
+      <p class="map-hint">Le tracé complet est à voir sur la carte, dans l'app.</p>
+    </div>
+  </article>
+
+  <nav>
+    <a href="/">walkke.fr</a>
+    <a href="/confidentialite/">Politique de confidentialité</a>
+    <span>Contact : <a href="mailto:contact@walkke.fr">contact@walkke.fr</a></span>
+  </nav>
+</main>
+
+<script>
+  // Page d'une balade partagée depuis l'app : https://walkke.fr/balade/?id=<identifiant de la balade>.
+  // Si l'app est installée, l'iPhone ouvre directement la balade dans l'app (lien universel) et cette page
+  // ne s'affiche pas. Sinon, elle montre la balade et invite à installer Walkke.
+
+  // --- Installer l'app ---------------------------------------------------------------------------
+  // Quand l'app sera sur l'App Store, mettre son adresse ici (ex. https://apps.apple.com/fr/app/…/id…).
+  var APP_STORE_URL = '';
+  // En attendant, lien public de la bêta TestFlight (laisser vide pour afficher « Bientôt sur l'App Store »).
+  var BETA_URL = '';
+
+  // --- Lecture de la balade dans Supabase ----------------------------------------------------------
+  // Adresse et clé « publishable » de Supabase : elles sont faites pour être publiques (comme dans l'app).
+  // La base ne laisse lire que les balades publiques (jamais une balade masquée par la modération).
+  var SUPABASE_URL = 'https://sljowaahhvikbopmlrer.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_n6rFed8ihJHJyI2ptPmbDA_xRipmwhp';
+
+  // Emoji et couleur de chaque type (mêmes valeurs que src/data/walkTypeStyles.ts dans l'app).
+  var TYPES = {
+    Nature: { emoji: '🌿', color: '#5A7E5D' },
+    Urbain: { emoji: '🏙️', color: '#90B8DC' },
+    Patrimoine: { emoji: '🏛️', color: '#FBAF6F' },
+    Gourmand: { emoji: '🥐', color: '#F8ACB5' },
+    Shopping: { emoji: '🛍️', color: '#BAA2D2' }
+  };
+
+  function show(id) { document.getElementById(id).hidden = false; }
+  function hide(id) { document.getElementById(id).hidden = true; }
+  // Tout le texte des Walkkies passe par textContent : il est affiché tel quel, jamais interprété comme du code.
+  function setText(id, text) { document.getElementById(id).textContent = text; }
+
+  function setupInstall() {
+    var button = document.getElementById('install-button');
+    if (APP_STORE_URL) {
+      button.href = APP_STORE_URL;
+      button.textContent = 'Télécharger Walkke sur l\'App Store';
+      show('install-button');
+    } else if (BETA_URL) {
+      button.href = BETA_URL;
+      button.textContent = 'Essayer Walkke sur iPhone (bêta TestFlight)';
+      show('install-button');
+    } else {
+      show('install-soon');
+      hide('install-after');
+    }
+  }
+
+  // Durée comme dans l'app : « 45 min », « 1 h », « 1 h 30 ».
+  function formatDuration(minutes) {
+    if (minutes < 60) return minutes + ' min';
+    var hours = Math.floor(minutes / 60);
+    var rest = minutes % 60;
+    return rest === 0 ? hours + ' h' : hours + ' h ' + rest;
+  }
+
+  // Éclaircit une couleur « #RRGGBB » vers le blanc (amount = 0,92 : très clair), comme shade() dans l'app.
+  function shade(hex, amount) {
+    var n = parseInt(hex.slice(1), 16);
+    var mix = function (c) { return Math.round(c + (255 - c) * amount); };
+    return 'rgb(' + mix(n >> 16) + ',' + mix((n >> 8) & 255) + ',' + mix(n & 255) + ')';
+  }
+
+  function showWalk(walk) {
+    var type = TYPES[walk.type] || TYPES.Nature;
+    var root = document.documentElement.style;
+    root.setProperty('--type', type.color);
+    root.setProperty('--type-light', shade(type.color, 0.88));
+
+    var cover = document.getElementById('cover');
+    // Chemin de la photo vérifié (même forme que dans la base : <compte>/<fichier>.jpg).
+    if (walk.cover_path && /^[0-9a-f-]{36}\/[\w.-]+$/i.test(walk.cover_path)) {
+      var img = document.createElement('img');
+      img.src = SUPABASE_URL + '/storage/v1/object/public/walk-covers/' + walk.cover_path;
+      img.alt = '';
+      img.onerror = function () { cover.textContent = type.emoji; };
+      cover.appendChild(img);
+    } else {
+      cover.textContent = type.emoji;
+    }
+
+    setText('type', walk.type);
+    setText('name', walk.name);
+    var details = [walk.city];
+    if (typeof walk.distance_km === 'number') details.push(walk.distance_km.toLocaleString('fr-FR') + ' km');
+    if (typeof walk.duration_minutes === 'number') details.push(formatDuration(walk.duration_minutes));
+    setText('meta', details.join(' · '));
+
+    var pseudo = (walk.profiles && walk.profiles.display_name) || walk.author_name;
+    var author = document.getElementById('author');
+    if (pseudo) {
+      author.textContent = 'par ';
+      var strong = document.createElement('strong');
+      strong.textContent = pseudo;
+      author.appendChild(strong);
+    } else {
+      author.hidden = true;
+    }
+
+    if (walk.description) setText('description', walk.description);
+    else hide('description');
+
+    var places = Array.isArray(walk.places) ? walk.places.filter(function (p) { return p && typeof p.name === 'string'; }) : [];
+    if (places.length > 0) {
+      var list = document.getElementById('places');
+      places.forEach(function (place) {
+        var li = document.createElement('li');
+        var name = document.createElement('div');
+        name.className = 'name';
+        name.textContent = place.name;
+        li.appendChild(name);
+        if (typeof place.note === 'string' && place.note) {
+          var note = document.createElement('div');
+          note.className = 'note';
+          note.textContent = place.note;
+          li.appendChild(note);
+        }
+        list.appendChild(li);
+      });
+      show('places-block');
+    }
+
+    document.title = walk.name + ' · Walkke';
+    show('walk');
+  }
+
+  function loadWalk() {
+    var id = new URLSearchParams(window.location.search).get('id') || '';
+    // Identifiant d'une balade = uuid. Sinon, lien abîmé : balade introuvable.
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+      hide('loading');
+      show('unavailable');
+      return;
+    }
+    var select = 'name,city,type,description,duration_minutes,distance_km,author_name,places,cover_path,profiles(display_name)';
+    var url = SUPABASE_URL + '/rest/v1/walks?select=' + encodeURIComponent(select) + '&id=eq.' + id + '&limit=1';
+    fetch(url, { headers: { apikey: SUPABASE_KEY, Accept: 'application/json' } })
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(function (rows) {
+        hide('loading');
+        if (Array.isArray(rows) && rows.length > 0) showWalk(rows[0]);
+        else show('unavailable'); // supprimée, ou masquée par la modération
+      })
+      .catch(function () {
+        hide('loading');
+        show('error');
+      });
+  }
+
+  document.getElementById('retry').addEventListener('click', function (event) {
+    event.preventDefault();
+    hide('error');
+    show('loading');
+    loadWalk();
+  });
+
+  setupInstall();
+  loadWalk();
+</script>
+</body>
+</html>
