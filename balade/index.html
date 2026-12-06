@@ -210,6 +210,8 @@
     var details = [walk.city];
     if (typeof walk.distance_km === 'number') details.push(walk.distance_km.toLocaleString('fr-FR') + ' km');
     if (typeof walk.duration_minutes === 'number') details.push(formatDuration(walk.duration_minutes));
+    // Dénivelé positif (supabase/26_denivele.sql), comme dans l'app : « ↗ 45 m », rien s'il n'est pas connu.
+    if (typeof walk.elevation_gain_m === 'number') details.push('↗ ' + walk.elevation_gain_m.toLocaleString('fr-FR') + ' m');
     setText('meta', details.join(' · '));
 
     var pseudo = (walk.profiles && walk.profiles.display_name) || walk.author_name;
@@ -258,7 +260,7 @@
       show('unavailable');
       return;
     }
-    var select = 'name,city,type,description,duration_minutes,distance_km,author_name,places,cover_path,profiles(display_name)';
+    var select = 'name,city,type,description,duration_minutes,distance_km,elevation_gain_m,author_name,places,cover_path,profiles(display_name)';
     var url = SUPABASE_URL + '/rest/v1/walks?select=' + encodeURIComponent(select) + '&id=eq.' + id + '&limit=1';
     fetch(url, { headers: { apikey: SUPABASE_KEY, Accept: 'application/json' } })
       .then(function (response) {
