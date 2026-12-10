@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Gazette · Walkke</title>
+<meta name="description" content="La Gazette de Walkke : balade du mois, concours photo, partenaires et offices de tourisme.">
+<meta property="og:title" content="La Gazette · Walkke">
+<meta property="og:description" content="Les nouvelles de Walkke : balade du mois, concours photo, partenaires et offices de tourisme.">
+<meta property="og:image" content="https://walkke.fr/logo.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="/logo.png">
+<style>
+  :root {
+    --bg: #F8F6F0; --sage-deep: #5A7E5D; --text: #28352B; --muted: #6E756C; --line: #DEDCD2;
+    /* Police du téléphone : aucune police téléchargée, donc aucun service tiers contacté pour l'affichage. */
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme: light; /* toujours en clair, comme l'app */
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+  .page {
+    max-width: 36rem; margin: 0 auto; min-height: 100vh;
+    padding-top: max(1.25rem, env(safe-area-inset-top, 0px));
+    padding-bottom: 2.5rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex; flex-direction: column; gap: 1.25rem;
+  }
+  p { margin: 0; }
+  a { color: var(--sage-deep); text-underline-offset: 2px; }
+  header { display: flex; align-items: center; gap: 0.5rem; }
+  header img { height: 34px; width: auto; }
+  .brand { font-size: 1.6rem; font-weight: 700; color: var(--sage-deep); letter-spacing: -0.02em; text-decoration: none; }
+  h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+  .lead { color: var(--muted); margin-top: -0.75rem; }
+
+  /* Un article */
+  .article { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 1px 4px rgba(40, 53, 43, 0.08); scroll-margin-top: 1rem; }
+  .article img.photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .credit { color: var(--muted); font-size: 0.75rem; padding: 0.3rem 1.2rem 0; }
+  .content { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; }
+  .category { font-weight: 700; font-size: 0.8rem; padding: 0.2rem 0.65rem; border-radius: 999px; }
+  .date { color: var(--muted); font-size: 0.9rem; }
+  h2 { margin: 0; font-size: 1.4rem; line-height: 1.25; }
+  .partner { color: var(--muted); font-size: 0.9rem; font-style: italic; }
+  .text { white-space: pre-line; }
+  .button {
+    align-self: flex-start; background: var(--sage-deep); color: #fff; font-weight: 700;
+    text-decoration: none; padding: 0.7rem 1.1rem; border-radius: 14px;
+  }
+
+  .message { background: #fff; border-radius: 18px; padding: 1.5rem 1.2rem; text-align: center; color: var(--muted); }
+  .message strong { display: block; color: var(--text); font-size: 1.1rem; margin-bottom: 0.3rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; color: var(--muted); font-size: 0.9rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <img src="/logo.png" alt="">
+    <a class="brand" href="/">walkke.</a>
+  </header>
+
+  <h1>La Gazette</h1>
+  <p class="lead">Les nouvelles de Walkke, pour tous les Walkkies.</p>
+
+  <p id="loading" class="message">Chargement des articles…</p>
+
+  <div id="empty" class="message" hidden>
+    <strong>Pas encore d'article</strong>
+    Revenez bientôt : la Gazette arrive.
+  </div>
+
+  <div id="error" class="message" hidden>
+    <strong>Impossible de charger la Gazette</strong>
+    Vérifiez votre connexion internet, puis <a href="" id="retry">réessayez</a>.
+  </div>
+
+  <div id="articles" hidden></div>
+
+  <nav>
+    <a href="/">walkke.fr</a>
+    <a href="/confidentialite/">Politique de confidentialité</a>
+    <span>Contact : <a href="mailto:contact@walkke.fr">contact@walkke.fr</a></span>
+  </nav>
+</main>
+
+<script>
+  // La Gazette : tous les articles sur une seule page, du plus récent au plus ancien.
+  // Les articles sont dans articles.json (même dossier). C'est le SEUL fichier à modifier pour publier :
+  // l'app Walkke lit ce même fichier pour afficher la Gazette dans l'onglet Communauté.
+  //
+  // Un article dans articles.json :
+  //   id          obligatoire, unique, lettres minuscules, chiffres et tirets (ex. "balade-du-mois-janvier-2027").
+  //               Sert d'ancre : https://walkke.fr/gazette/#balade-du-mois-janvier-2027
+  //   date        obligatoire, "AAAA-MM-JJ"
+  //   category    "balade-du-mois", "concours", "partenariat", "office" ou "annonce"
+  //   title       obligatoire
+  //   summary     facultatif : une phrase, affichée dans l'aperçu de l'app
+  //   paragraphs  obligatoire : liste de paragraphes (texte simple, pas de HTML)
+  //   image       facultatif : photo dans site/gazette/images/ (ex. "images/janvier.jpg"), format 16/9 conseillé
+  //   imageCredit facultatif : auteur et licence de la photo
+  //   partner     facultatif, OBLIGATOIRE pour "partenariat" : nom de la marque (mention « Partenariat avec … »)
+  //   walkId      facultatif : identifiant (uuid) d'une balade Walkke → bouton « Voir la balade »
+
+  // Nom et couleurs de chaque catégorie (mêmes valeurs dans l'app).
+  var CATEGORIES = {
+    'balade-du-mois': { label: 'Balade du mois', color: '#4A6B4D', background: '#E3ECE1' },
+    'concours': { label: 'Concours photo', color: '#9A5A1F', background: '#FDEBDA' },
+    'partenariat': { label: 'Partenariat', color: '#5E4A7A', background: '#EEE7F5' },
+    'office': { label: 'Office de tourisme', color: '#2F5F87', background: '#E3EEF8' },
+    'annonce': { label: 'Annonce', color: '#4A6B4D', background: '#EEF2EC' }
+  };
+  var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  var MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+  function show(id) { document.getElementById(id).hidden = false; }
+  function hide(id) { document.getElementById(id).hidden = true; }
+
+  // Crée un élément avec son texte. Le texte passe par textContent : affiché tel quel, jamais interprété comme du code.
+  function element(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  // "2026-12-10" → « 10 décembre 2026 »
+  function formatDate(value) {
+    var parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+    if (!parts) return '';
+    return Number(parts[3]) + ' ' + MONTHS[Number(parts[2]) - 1] + ' ' + parts[1];
+  }
+
+  function isValid(article) {
+    return article && typeof article.id === 'string' && /^[a-z0-9-]+$/.test(article.id)
+      && typeof article.title === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(article.date || '')
+      && Array.isArray(article.paragraphs);
+  }
+
+  function showArticle(article, list) {
+    var category = CATEGORIES[article.category] || CATEGORIES.annonce;
+    var box = element('article', 'article');
+    box.id = article.id;
+
+    // Photo : seulement un fichier du dossier images/ du site.
+    if (typeof article.image === 'string' && /^images\/[\w.-]+$/.test(article.image)) {
+      var img = element('img', 'photo');
+      img.src = article.image;
+      img.alt = '';
+      img.onerror = function () { img.remove(); };
+      box.appendChild(img);
+      if (article.imageCredit) box.appendChild(element('p', 'credit', 'Photo : ' + article.imageCredit));
+    }
+
+    var content = element('div', 'content');
+    var top = element('div', 'top');
+    var badge = element('span', 'category', category.label);
+    badge.style.color = category.color;
+    badge.style.background = category.background;
+    top.appendChild(badge);
+    top.appendChild(element('time', 'date', formatDate(article.date)));
+    content.appendChild(top);
+
+    content.appendChild(element('h2', '', article.title));
+    if (article.partner) content.appendChild(element('p', 'partner', 'Partenariat avec ' + article.partner));
+
+    article.paragraphs.forEach(function (paragraph) {
+      if (typeof paragraph === 'string' && paragraph) content.appendChild(element('p', 'text', paragraph));
+    });
+
+    // « Voir la balade » : la page de la balade, qui l'ouvre directement dans l'app si elle est installée.
+    if (typeof article.walkId === 'string' && UUID.test(article.walkId)) {
+      var link = element('a', 'button', 'Voir la balade');
+      link.href = '/balade/?id=' + article.walkId;
+      content.appendChild(link);
+    }
+
+    box.appendChild(content);
+    list.appendChild(box);
+  }
+
+  function loadArticles() {
+    fetch('articles.json', { cache: 'no-cache' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(function (data) {
+        hide('loading');
+        var articles = (data && Array.isArray(data.articles) ? data.articles : []).filter(isValid);
+        if (articles.length === 0) { show('empty'); return; }
+        // Du plus récent au plus ancien, quel que soit l'ordre dans le fichier.
+        articles.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+        var list = document.getElementById('articles');
+        list.innerHTML = '';
+        list.style.cssText = 'display:flex;flex-direction:column;gap:1.25rem';
+        articles.forEach(function (article) { showArticle(article, list); });
+        show('articles');
+        // Lien vers un article précis (#identifiant) : descendre jusqu'à lui une fois la page remplie.
+        if (window.location.hash) {
+          var target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+          if (target) target.scrollIntoView();
+        }
+      })
+      .catch(function () {
+        hide('loading');
+        show('error');
+      });
+  }
+
+  document.getElementById('retry').addEventListener('click', function (event) {
+    event.preventDefault();
+    hide('error');
+    show('loading');
+    loadArticles();
+  });
+
+  loadArticles();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "articles": [
+    {
+      "id": "bienvenue-dans-la-gazette",
+      "date": "2026-12-10",
+      "category": "annonce",
+      "title": "Bienvenue dans la Gazette",
+      "summary": "Les nouvelles de Walkke : balade du mois, concours photo, partenaires et offices de tourisme.",
+      "paragraphs": [
+        "La Gazette, c'est l'endroit où l'équipe Walkke donne des nouvelles aux Walkkies.",
+        "Chaque mois, vous y trouverez la balade du mois, les concours photo, les balades proposées par nos partenaires et les annonces des offices de tourisme.",
+        "Bonne balade !"
+      ]
+    }
+  ]
+}
