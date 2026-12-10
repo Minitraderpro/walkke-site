@@ -1,6 +1,23 @@
 {
   "articles": [
     {
+      "id": "balade-du-mois-decembre-2026",
+      "date": "2026-12-10",
+      "category": "balade-du-mois",
+      "title": "Balade du mois : chalets et guirlandes",
+      "summary": "Du Louvre à l'avenue Montaigne, 3,7 km de marchés de Noël et d'illuminations, à faire jusqu'au 4 janvier.",
+      "paragraphs": [
+        "Pour décembre, l'équipe Walkke vous emmène dans le Paris des fêtes : du Louvre à la place de l'Alma, de chalet en chalet, jusqu'aux lumières de l'avenue Montaigne. Testée et approuvée par l'équipe.",
+        "Partez vers 16 h. Aux Tuileries, la Magie de Noël réunit chalets, patinoire et grande roue. On traverse la Concorde pour retrouver, en bas des Champs-Élysées, le marché de Noël, de retour après une dizaine d'années d'absence.",
+        "À la nuit tombée, les arbres des Champs-Élysées s'allument dès 17 h et l'avenue Montaigne habille ses façades de lumières. Au n° 30, un spectacle de lumière et de musique se joue toutes les 15 minutes, jusqu'à 22 h.",
+        "Bon à savoir : le marché des Champs-Élysées ferme à 20 h le 24 décembre et reste fermé le 31. Les Tuileries ferment le 3 janvier, les Champs-Élysées le 4.",
+        "Bonne balade, et belles fêtes !"
+      ],
+      "image": "images/balade-du-mois-decembre-2026.jpg",
+      "imageCredit": "Tangopaso, domaine public (Wikimedia Commons)",
+      "walkId": "1961bc9d-f270-48b6-b4bf-b40b4c2dcb4f"
+    },
+    {
       "id": "bienvenue-dans-la-gazette",
       "date": "2026-12-10",
       "category": "annonce",
